@@ -25,24 +25,20 @@ def csv_to_records(text: str) -> list[dict]:
     return records
 
 
+
 def parse_settings(lines: list[str]) -> dict:
-
-
     settings = {}
     current_list = None
 
     for line in lines:
-
         line = line.split("#", 1)[0].strip()
 
         if not line:
             continue
 
-
         if line.startswith("- "):
             if current_list is not None:
-                value = line[2:].strip()
-                settings[current_list].append(value)
+                settings[current_list].append(line[2:].strip())
             continue
 
         if ":" not in line:
@@ -58,7 +54,6 @@ def parse_settings(lines: list[str]) -> dict:
             continue
 
         current_list = None
-
         lower_value = value.lower()
 
         if lower_value in ("true", "yes"):
@@ -77,6 +72,7 @@ def parse_settings(lines: list[str]) -> dict:
         settings[key] = value
 
     return settings
+
 
 
 def merge_by_key(
